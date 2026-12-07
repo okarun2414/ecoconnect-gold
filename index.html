@@ -1418,8 +1418,14 @@
       incrementDownloadCounter();
       const feedback = document.getElementById("downloadFeedback");
       if (DIRECT_APK_DOWNLOAD_URL) {
-        window.location.href = DIRECT_APK_DOWNLOAD_URL;
-        feedback.innerText = "✓ Download started! Live global count updated.";
+        const link = document.createElement("a");
+        link.href = DIRECT_APK_DOWNLOAD_URL;
+        link.setAttribute("download", "app-debug.apk");
+        link.setAttribute("rel", "noopener noreferrer");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        feedback.innerText = "✓ Downloading app-debug.apk from v3.2.0 release!";
       } else {
         feedback.innerText = "✓ Download recorded! Set DIRECT_APK_DOWNLOAD_URL in index.html to your GitHub Release .apk link.";
       }
