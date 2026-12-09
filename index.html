@@ -6,124 +6,465 @@
   <title>EcoConnect Gold v3.3.0</title>
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-card: rgba(255, 255, 255, 0.08);
       --glass-border: rgba(255, 255, 255, 0.22);
-      --text-main: #f4f7fb;
-      --text-muted: #b8c4d4;
+      --text-main: #f5f8fc;
+      --text-muted: #b6c3d6;
       --accent: #38e89b;
+      --accent-2: #4f8cff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
     body {
       min-height: 100vh;
       color: var(--text-main);
-      background: radial-gradient(circle at 15% 20%, rgba(56, 232, 155, 0.25), transparent 45%),
-                  radial-gradient(circle at 85% 75%, rgba(79, 140, 255, 0.28), transparent 45%),
-                  #070b14;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 232, 155, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(79, 140, 255, 0.26), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(56, 232, 155, 0.14), transparent 50%),
+        #060a12;
+      padding: 24px 16px 36px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
+      align-items: center;
     }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
       border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
-    .hero { max-width: 780px; margin: 32px auto; padding: 32px; text-align: center; }
-    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(56, 232, 155, 0.15); color: var(--accent); font-size: 0.85rem; margin-bottom: 14px; }
-    h1 { font-size: 2.2rem; margin-bottom: 10px; }
-    p.sub { color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px; }
+
+    header.topbar {
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .version-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(56, 232, 155, 0.14);
+      border: 1px solid rgba(56, 232, 155, 0.32);
+    }
+
+    section.hero {
+      padding: 36px 26px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .btn {
-      padding: 12px 20px; border-radius: 14px; border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.12); color: var(--text-main); cursor: pointer;
-      text-decoration: none; font-weight: 600; transition: transform 0.15s ease, background 0.15s ease;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.18); }
-    .btn.primary { background: var(--accent); color: #05110b; border-color: transparent; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; text-align: left; }
-    .feat { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
-    .feat h3 { font-size: 1rem; margin-bottom: 6px; }
-    .feat p { font-size: 0.88rem; color: var(--text-muted); }
-    footer {
-      max-width: 780px; width: 100%; margin: 24px auto 0; padding: 16px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.36);
     }
-    .terms-btn {
-      background: rgba(255, 255, 255, 0.12); color: var(--text-main); border: 1px solid var(--glass-border);
-      padding: 8px 14px; border-radius: 12px; cursor: pointer; font-size: 0.9rem;
+
+    .btn.primary {
+      background: var(--accent);
+      color: #05110b;
+      border-color: transparent;
     }
+
+    .btn.primary:hover {
+      background: #4cf2a8;
+    }
+
+    .status-note {
+      min-height: 20px;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 20px;
+      background: var(--glass-card);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid var(--glass-border);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 232, 155, 0.18);
+      color: var(--text-main);
+      border-color: rgba(56, 232, 155, 0.45);
+    }
+
+    .changelog-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .changelog-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .install-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .step-box {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    footer.glass {
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none;
-      align-items: center; justify-content: center; padding: 20px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal { max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 24px; }
-    .modal h2 { margin-bottom: 12px; }
-    .modal p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 12px; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 24px;
+      background: rgba(12, 18, 32, 0.88);
+    }
+
+    .modal h2 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .modal p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
-  <main class="glass hero">
-    <span class="badge">v3.3.0 Live • OTA Ready</span>
-    <h1>EcoConnect Gold</h1>
-    <p class="sub">AI cleanup verification, municipal dispatch, multimedia DMs, and automatic in-app update alerts.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/okarun2414/ecoconnect-gold/releases/download/v3.3.0/app-debug.apk">Download v3.3.0 APK</a>
-      <button class="btn" type="button" onclick="copyLink()">Copy APK Link</button>
-      <button class="btn" type="button" onclick="toggleNotes()">Release Notes</button>
-    </div>
-    <div id="notesBox" class="feat" style="display:none; margin-bottom: 18px;">
-      <h3>What's New in v3.3.0</h3>
-      <p>• Large DM video popup player with Gallery Save<br>• Faster non-blocking Share sheet<br>• App icon notifications & safer Back navigation<br>• Automatic update notifications for v3.4.0+</p>
-    </div>
-    <div class="features">
-      <div class="feat">
-        <h3>AI Cleanup Scan</h3>
-        <p>Submit cleanup evidence and earn community points with instant validation.</p>
+  <div class="container">
+    <header class="glass topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>EcoConnect Gold</span>
       </div>
-      <div class="feat">
-        <h3>Multimedia DMs</h3>
-        <p>Send photos, videos, and voice notes with popup playback and local save.</p>
+      <span class="version-pill">Release v3.3.0 • OTA Enabled</span>
+    </header>
+
+    <section class="glass hero">
+      <h1>Clean Streets, Smart Reports, Instant Alerts</h1>
+      <p class="subtitle">
+        Official v3.3.0 build with AI cleanup verification, municipal dispatch, multimedia DMs,
+        popup video playback with gallery save, and automatic update alerts for v3.4.0+.
+      </p>
+      <div class="cta-row">
+        <a
+          id="downloadApkBtn"
+          class="btn primary"
+          href="https://github.com/okarun2414/ecoconnect-gold/releases/download/v3.3.0/app-debug.apk"
+          download
+        >
+          Download v3.3.0 APK
+        </a>
+        <button class="btn" type="button" onclick="copyApkLink()">Copy Download Link</button>
+        <button class="btn" type="button" onclick="shareInviteLink()">Share Invite</button>
       </div>
-      <div class="feat">
+      <div id="statusNote" class="status-note"></div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <h3>AI Cleanup Verification</h3>
+        <p>Upload before-and-after cleanup evidence to earn community points and track verified submissions.</p>
+      </article>
+      <article class="card">
+        <h3>Multimedia DMs &amp; Popup</h3>
+        <p>Send photos, videos, and voice notes with a dedicated large video popup player and one-tap Gallery save.</p>
+      </article>
+      <article class="card">
         <h3>Municipal Dispatch</h3>
-        <p>Share verified incident reports and media directly with local authorities.</p>
+        <p>Package verified evidence and location details cleanly for municipal reporting and follow-up.</p>
+      </article>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-header">
+        <h2>Release Notes &amp; Quick Guide</h2>
+        <div class="tabs">
+          <button class="tab-btn active" id="tabNotes" type="button" onclick="switchTab('notes')">v3.3.0 Notes</button>
+          <button class="tab-btn" id="tabInstall" type="button" onclick="switchTab('install')">Install Steps</button>
+          <button class="tab-btn" id="tabOta" type="button" onclick="switchTab('ota')">OTA Updates</button>
+        </div>
       </div>
-    </div>
-  </main>
 
-  <footer class="glass">
-    <span style="color: var(--text-muted); font-size: 0.88rem;">EcoConnect Gold • Release v3.3.0</span>
-    <button class="terms-btn" type="button" onclick="openTerms()">Terms &amp; Conditions</button>
-  </footer>
+      <div id="viewNotes">
+        <ul class="changelog-list">
+          <li>Added large DM video popup playback with Gallery save and faster non-blocking share handling.</li>
+          <li>Updated notification icon usage and safer Back navigation across tabs and overlays.</li>
+          <li>Linked official download to the v3.3.0 release asset on GitHub.</li>
+        </ul>
+      </div>
 
-  <div id="termsModal" class="modal-backdrop" onclick="if(event.target===this) closeTerms()">
+      <div id="viewInstall" style="display: none;">
+        <div class="install-steps">
+          <div class="step-box">
+            <div class="step-num">STEP 1</div>
+            <p>Tap <strong>Download v3.3.0 APK</strong> to fetch <code>app-debug.apk</code> from the v3.3.0 release.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 2</div>
+            <p>Allow installing from your browser/file manager if prompted by Android, then complete installation.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 3</div>
+            <p>Open EcoConnect Gold, grant notification and camera/media permissions, and test DMs or reports.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="viewOta" style="display: none;">
+        <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.55;">
+          Once v3.3.0 is installed, the app checks for newer releases automatically. Future versions
+          such as <strong>v3.4.0</strong> will prompt users directly to update.
+        </p>
+      </div>
+    </section>
+
+    <footer class="glass">
+      <div class="footer-meta">
+        EcoConnect Gold • Build v3.3.0 • Asset: <code>app-debug.apk</code>
+      </div>
+      <button class="btn" type="button" onclick="openTerms()">Terms &amp; Conditions</button>
+    </footer>
+  </div>
+
+  <div id="termsModal" class="modal-backdrop" onclick="if (event.target === this) closeTerms()">
     <div class="glass modal">
       <h2>Terms &amp; Conditions</h2>
-      <p>By downloading or using EcoConnect Gold, you agree to submit authentic cleanup and incident reports without misleading or harmful content.</p>
-      <p>Media shared in DMs or municipal reports may be processed to deliver messages or generate reports. You are responsible for ensuring you have rights to share any photos or videos.</p>
-      <p>App updates are delivered through official releases. Features and availability may change across versions.</p>
+      <p>
+        By downloading or using EcoConnect Gold, you agree to submit genuine cleanup reports and avoid
+        uploading misleading, abusive, or unauthorized media.
+      </p>
+      <p>
+        Messages, photos, videos, and reports shared through the app are used to provide community and
+        reporting features. Ensure you have permission before sharing media from other people or locations.
+      </p>
+      <p>
+        Releases are provided as-is across versions. Always download APK builds from official release links.
+      </p>
       <button class="btn primary" type="button" onclick="closeTerms()">Close</button>
     </div>
   </div>
 
   <script>
-    const APK_URL = "https://github.com/okarun2414/ecoconnect-gold/releases/download/v3.3.0/app-debug.apk";
-    function copyLink() {
-      navigator.clipboard?.writeText(APK_URL);
-      alert("v3.3.0 APK link copied!");
+    const APK_DOWNLOAD_URL =
+      "https://github.com/okarun2414/ecoconnect-gold/releases/download/v3.3.0/app-debug.apk";
+    const PAGE_URL = window.location.href;
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusNote");
+      if (el) el.textContent = msg;
     }
-    function toggleNotes() {
-      const el = document.getElementById("notesBox");
-      el.style.display = el.style.display === "none" ? "block" : "none";
+
+    async function copyApkLink() {
+      try {
+        await navigator.clipboard.writeText(APK_DOWNLOAD_URL);
+        setStatus("Copied v3.3.0 APK download link to clipboard.");
+      } catch (_) {
+        setStatus(APK_DOWNLOAD_URL);
+      }
     }
+
+    async function shareInviteLink() {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "EcoConnect Gold v3.3.0",
+            text: "Download EcoConnect Gold v3.3.0:",
+            url: PAGE_URL
+          });
+          setStatus("Shared EcoConnect Gold link.");
+          return;
+        } catch (_) {}
+      }
+      copyApkLink();
+    }
+
+    function switchTab(tab) {
+      const map = {
+        notes: ["tabNotes", "viewNotes"],
+        install: ["tabInstall", "viewInstall"],
+        ota: ["tabOta", "viewOta"]
+      };
+      Object.entries(map).forEach(([key, [btnId, viewId]]) => {
+        const isMatch = key === tab;
+        document.getElementById(btnId).classList.toggle("active", isMatch);
+        document.getElementById(viewId).style.display = isMatch ? "block" : "none";
+      });
+    }
+
     function openTerms() {
       document.getElementById("termsModal").classList.add("open");
     }
+
     function closeTerms() {
       document.getElementById("termsModal").classList.remove("open");
     }
