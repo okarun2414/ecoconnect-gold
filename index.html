@@ -62,23 +62,36 @@
 
     /* Apple-inspired Liquid Glass Navbar */
     .liquid-glass {
-      background: rgba(3, 7, 18, 0.72);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 16, 32, 0.42);
+      backdrop-filter: saturate(200%) blur(28px);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    /* Apple-style Bento Card */
+    /* Transparent Liquid Glass Bento Card */
     .bento-card {
-      background: linear-gradient(160deg, rgba(15, 23, 42, 0.78) 0%, rgba(11, 17, 32, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(20px);
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.38) 55%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: saturate(190%) blur(26px);
+      -webkit-backdrop-filter: saturate(190%) blur(26px);
+      box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.45s ease, background 0.35s ease;
     }
     .bento-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(0, 229, 255, 0.38);
-      box-shadow: 0 24px 60px -15px rgba(0, 229, 255, 0.14);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(15, 23, 42, 0.44) 55%, rgba(0, 229, 255, 0.06) 100%);
+      border-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(0, 229, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* Translucent Glass Pill / Button Surface */
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     /* Display Typography Gradient */
@@ -98,13 +111,14 @@
       perspective: 1400px;
     }
     .titanium-frame {
-      background: linear-gradient(145deg, #27272A 0%, #09090B 45%, #1E293B 100%);
+      background: linear-gradient(145deg, rgba(55, 65, 81, 0.72) 0%, rgba(9, 9, 11, 0.88) 45%, rgba(30, 41, 59, 0.78) 100%);
+      backdrop-filter: blur(22px);
       border-radius: 52px;
       padding: 11px;
       box-shadow:
-        0 0 0 1.5px rgba(255, 255, 255, 0.16),
-        0 40px 100px -15px rgba(0, 0, 0, 0.95),
-        0 0 80px -10px rgba(0, 229, 255, 0.22);
+        0 0 0 1.5px rgba(255, 255, 255, 0.22),
+        0 40px 100px -15px rgba(0, 0, 0, 0.9),
+        0 0 80px -10px rgba(0, 229, 255, 0.26);
       transform-style: preserve-3d;
       transition: transform 0.25s ease-out;
     }
@@ -178,11 +192,12 @@
 </head>
 <body class="antialiased selection:bg-cyan-400 selection:text-black">
 
-  <!-- Ambient Lighting Orbs -->
+  <!-- Ambient Lighting Orbs (Enhanced so Transparent Glass Texture Shines Through) -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="ambient-orb absolute -top-40 left-1/4 w-[520px] h-[520px] rounded-full bg-cyan-500/10 blur-[140px]"></div>
-    <div class="ambient-orb absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-violet-600/10 blur-[150px]" style="animation-delay: -3s;"></div>
-    <div class="ambient-orb absolute bottom-0 left-10 w-[420px] h-[420px] rounded-full bg-emerald-500/10 blur-[140px]" style="animation-delay: -6s;"></div>
+    <div class="ambient-orb absolute -top-36 left-1/5 w-[560px] h-[560px] rounded-full bg-cyan-500/20 blur-[130px]"></div>
+    <div class="ambient-orb absolute top-1/3 -right-28 w-[520px] h-[520px] rounded-full bg-violet-600/20 blur-[140px]" style="animation-delay: -3s;"></div>
+    <div class="ambient-orb absolute bottom-0 left-10 w-[480px] h-[480px] rounded-full bg-emerald-500/18 blur-[130px]" style="animation-delay: -6s;"></div>
+    <div class="ambient-orb absolute top-2/3 left-1/2 w-[420px] h-[420px] rounded-full bg-sky-500/15 blur-[135px]" style="animation-delay: -4.5s;"></div>
   </div>
 
   <!-- 1. LIQUID GLASS STICKY NAVBAR -->
@@ -200,9 +215,10 @@
       </a>
 
       <!-- Center Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-slate-300">
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-300">
         <a href="#overview" class="hover:text-white transition-colors">Experience App</a>
         <a href="#features" class="hover:text-white transition-colors">Bento Specs</a>
+        <a href="#whats-new" class="hover:text-white transition-colors">v3.3.0 Upgrades</a>
         <a href="#rewards" class="hover:text-white transition-colors">Referral Engine</a>
         <a href="#apk-specs" class="hover:text-white transition-colors">APK Specs</a>
       </nav>
@@ -225,7 +241,7 @@
 
       <!-- Left Column: Apple-Style Headline & Direct APK CTA -->
       <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-semibold text-cyan-400">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-semibold text-cyan-400">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>AVANTHI Flagship Release • Powered by Gemini 3.5 AI</span>
         </div>
@@ -235,8 +251,8 @@
           <span class="cyan-violet-gradient">Reimagined by Neural AI.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-          Experience <span class="text-white font-semibold">EcoConnect Gold v3.3.0</span> right inside the live interactive phone simulator before installing. Test 3-step <span class="text-white font-semibold">Gemini 3.5 Forensic Verification</span>, 1080p 60fps EcoClips, Municipal Media Dispatch, and instant UPI rewards.
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+          Experience <span class="text-white font-semibold">EcoConnect Gold v3.3.0</span> right inside the live interactive phone simulator before installing. Test 3-step <span class="text-white font-semibold">Gemini 3.5 Forensic Verification</span>, 1080p 60fps EcoClips, Multimedia DMs with Popup Video &amp; Save, Municipal Media Dispatch, and instant UPI rewards.
         </p>
 
         <!-- Primary & Secondary Hero Buttons -->
@@ -248,15 +264,15 @@
             Download APK (v3.3.0)
           </button>
 
-          <button onclick="focusLivePhone()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+          <button onclick="focusLivePhone()" class="w-full sm:w-auto px-7 py-4 rounded-full glass-pill hover:bg-white/[0.13] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
             <span>Try Live App Inside Phone ↓</span>
             <span class="text-cyan-400 font-bold text-xs bg-cyan-400/15 px-2 py-0.5 rounded-full">Interactive</span>
           </button>
         </div>
 
         <!-- Micro Trust Specs -->
-        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-400">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 font-bold">
+        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-cyan-300 font-bold">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span id="heroDownloadCount">—</span> Real Downloads
           </span>
@@ -269,7 +285,7 @@
       <!-- Right Column: Full Playable EcoConnect Mini-App Simulator -->
       <div id="livePhoneStage" class="lg:col-span-5 flex flex-col items-center phone-stage">
         <!-- Simulator Controls Bar Above Phone -->
-        <div class="mb-3 flex items-center gap-2 bg-white/[0.05] border border-white/10 rounded-full px-3 py-1.5 backdrop-blur-md">
+        <div class="mb-3 flex items-center gap-2 glass-pill rounded-full px-3.5 py-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span class="text-[11px] font-bold text-slate-200">Live App Simulator</span>
           <span class="text-slate-600">|</span>
@@ -283,7 +299,7 @@
         </div>
 
         <div id="phoneTiltCard" class="titanium-frame w-[328px] sm:w-[354px]">
-          <div class="phone-screen h-[660px] flex flex-col justify-between border border-white/10 select-none">
+          <div class="phone-screen h-[660px] flex flex-col justify-between border border-white/15 select-none">
 
             <!-- Top Android Status Bar -->
             <div class="px-5 pt-2.5 pb-1.5 flex items-center justify-between bg-[#030712] z-20">
@@ -395,23 +411,23 @@
           <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Gemini 3.5 AI blocks fake &amp; synthetic uploads automatically.
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <p class="text-sm text-slate-300 leading-relaxed">
             Our multimodal forensic scanner inspects sequential Before, Cleaning, and After frames—rejecting Sora/Veo AI videos, stock watermarks, and screen recordings while rewarding genuine street cleanups with <span class="text-emerald-400 font-bold">+25 PTS</span>.
           </p>
         </div>
 
         <div class="mt-8 grid grid-cols-3 gap-3">
-          <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 text-center">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/15 backdrop-blur-md p-3.5 text-center">
             <div class="text-lg font-black text-cyan-400">1440px</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">HD Photo Proof</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">HD Photo Proof</div>
           </div>
-          <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 text-center">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/15 backdrop-blur-md p-3.5 text-center">
             <div class="text-lg font-black text-emerald-400">0 PTS</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Fake Media Flag</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Fake Media Flag</div>
           </div>
-          <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 text-center">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/15 backdrop-blur-md p-3.5 text-center">
             <div class="text-lg font-black text-amber-400">&lt; 2s</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Live Laser Audit</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">Live Laser Audit</div>
           </div>
         </div>
       </div>
@@ -425,12 +441,12 @@
           <h3 class="text-2xl font-extrabold text-white tracking-tight">
             EcoClips Reels. Zero lag on any device.
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <p class="text-sm text-slate-300 leading-relaxed">
             Hardware-accelerated Media3 ExoPlayer with instant cloud streaming, double-tap heart burst animations, and real-time community comments.
           </p>
         </div>
 
-        <div class="mt-8 rounded-2xl bg-gradient-to-r from-violet-950/60 to-indigo-950/60 border border-violet-500/25 p-4 flex items-center justify-between">
+        <div class="mt-8 rounded-2xl bg-violet-500/15 border border-violet-400/30 backdrop-blur-md p-4 flex items-center justify-between">
           <div>
             <div class="text-xs font-bold text-white">Video Cleanup Reward</div>
             <div class="text-[11px] text-violet-300">Verified 60fps MP4 upload</div>
@@ -448,15 +464,15 @@
           <h3 class="text-2xl font-extrabold text-white tracking-tight">
             Escalate heavy dumps with real media.
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <p class="text-sm text-slate-300 leading-relaxed">
             Attach actual cleanup photos &amp; videos directly to WhatsApp officers, launch 1912 Helpline calls, offline SMS, or the Swachhata Govt Portal.
           </p>
         </div>
 
         <div class="mt-7 flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-emerald-400">📞 1912 Call</span>
-          <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-green-400">💬 WhatsApp Media</span>
-          <span class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-semibold text-violet-300">🌐 Swachhata</span>
+          <span class="px-3 py-1.5 rounded-xl glass-pill text-xs font-semibold text-emerald-400">📞 1912 Call</span>
+          <span class="px-3 py-1.5 rounded-xl glass-pill text-xs font-semibold text-green-400">💬 WhatsApp Media</span>
+          <span class="px-3 py-1.5 rounded-xl glass-pill text-xs font-semibold text-violet-300">🌐 Swachhata</span>
         </div>
       </div>
 
@@ -469,26 +485,70 @@
           <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Speaks English, Telugu, Hindi &amp; Tamil natively.
           </h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
+          <p class="text-sm text-slate-300 leading-relaxed">
             Built-in conversational assistant with persistent cloud chat history helps citizens segregate waste, locate recycling centers, and file civic complaints effortlessly.
           </p>
         </div>
 
-        <div class="mt-7 rounded-2xl bg-black/50 border border-white/10 p-4 space-y-2">
+        <div class="mt-7 rounded-2xl bg-white/[0.04] border border-white/15 backdrop-blur-md p-4 space-y-2">
           <div class="flex justify-end">
-            <span class="px-3 py-1.5 rounded-2xl bg-indigo-600 text-white text-xs font-medium">Plastic waste ekkada recycle cheyali?</span>
+            <span class="px-3 py-1.5 rounded-2xl bg-indigo-600/90 text-white text-xs font-medium">Plastic waste ekkada recycle cheyali?</span>
           </div>
           <div class="flex justify-start">
-            <span class="px-3 py-1.5 rounded-2xl bg-slate-800/90 border border-cyan-500/25 text-cyan-300 text-xs">Eco AI: Dry plastic bottles clean chesi nearest Dry Resource Center lo ivvandi — upload chesthe +25 PTS vasthayi!</span>
+            <span class="px-3 py-1.5 rounded-2xl bg-white/[0.06] border border-cyan-400/30 text-cyan-300 text-xs">Eco AI: Dry plastic bottles clean chesi nearest Dry Resource Center lo ivvandi — upload chesthe +25 PTS vasthayi!</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 3B. NEW IN v3.3.0: MULTIMEDIA DMs, POPUP VIDEO, FAST SHARE & OTA UPDATES -->
+  <section id="whats-new" class="relative z-10 py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-400 mb-2">New in EcoConnect Gold v3.3.0</p>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight apple-hero-gradient">
+        Upgraded DMs, Instant Sharing &amp; Smart Updates.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bento-card rounded-[24px] p-6 space-y-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-lg">🎥</div>
+        <h3 class="text-base font-extrabold text-white">Large DM Video Popup</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Tap any video in Direct Messages to watch in a dedicated full-focus popup player with one-tap <span class="text-cyan-400 font-semibold">Save to Gallery</span>.
+        </p>
+      </div>
+
+      <div class="bento-card rounded-[24px] p-6 space-y-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-violet-500/15 border border-violet-400/35 flex items-center justify-center text-lg">⚡</div>
+        <h3 class="text-base font-extrabold text-white">Zero-Lag Media Share</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Background I/O caching prepares photos and video clips smoothly so tapping <span class="text-violet-300 font-semibold">Share</span> opens WhatsApp &amp; apps instantly.
+        </p>
+      </div>
+
+      <div class="bento-card rounded-[24px] p-6 space-y-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-lg">🔔</div>
+        <h3 class="text-base font-extrabold text-white">App-Branded Alerts</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Clean grouped notifications with the official EcoConnect badge plus smarter Back-button navigation across tabs and overlays.
+        </p>
+      </div>
+
+      <div class="bento-card rounded-[24px] p-6 space-y-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-400/15 border border-emerald-400/35 flex items-center justify-center text-lg">🚀</div>
+        <h3 class="text-base font-extrabold text-white">Built-in OTA Updater</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Install v3.3.0 once and get automatic in-app update banners whenever <span class="text-emerald-400 font-semibold">v3.4.0+</span> releases.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. LIVE REFERRAL & INVITE ENGINE -->
   <section id="rewards" class="relative z-10 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
-    <div class="bento-card rounded-[32px] p-8 sm:p-12 border border-amber-500/30 relative overflow-hidden">
+    <div class="bento-card rounded-[32px] p-8 sm:p-12 border border-amber-400/35 relative overflow-hidden">
       <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-500/15 blur-[90px] pointer-events-none"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -504,14 +564,14 @@
           </p>
 
           <div class="flex flex-wrap gap-3 pt-1 text-xs">
-            <span class="px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 text-slate-300">500 PTS = <strong class="text-amber-400">₹50 UPI Cash</strong></span>
-            <span class="px-3 py-1.5 rounded-xl bg-black/50 border border-white/10 text-slate-300">1000 PTS = <strong class="text-amber-400">₹100 Amazon Pay</strong></span>
+            <span class="px-3 py-1.5 rounded-xl glass-pill text-slate-200">500 PTS = <strong class="text-amber-400">₹50 UPI Cash</strong></span>
+            <span class="px-3 py-1.5 rounded-xl glass-pill text-slate-200">1000 PTS = <strong class="text-amber-400">₹100 Amazon Pay</strong></span>
           </div>
         </div>
 
         <div class="lg:col-span-5">
-          <div class="rounded-3xl bg-[#030712] border border-amber-400/50 p-6 text-center space-y-4 shadow-2xl">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Active Invite Referral Code</div>
+          <div class="rounded-3xl bg-white/[0.04] backdrop-blur-2xl border border-amber-400/50 p-6 text-center space-y-4 shadow-2xl">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-300">Active Invite Referral Code</div>
 
             <div class="relative">
               <input
@@ -520,7 +580,7 @@
                 value="ECO-AVANTHI"
                 oninput="syncReferralCode(this.value)"
                 aria-label="Referral Code"
-                class="w-full text-center font-mono text-2xl font-black tracking-widest text-amber-400 bg-slate-900/90 border border-dashed border-amber-400/60 rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 uppercase"
+                class="w-full text-center font-mono text-2xl font-black tracking-widest text-amber-400 bg-black/40 border border-dashed border-amber-400/60 rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 uppercase"
               />
             </div>
 
@@ -528,12 +588,12 @@
               <button onclick="copyReferralCode()" class="py-3 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold text-xs transition-all active:scale-95">
                 📋 Copy Code
               </button>
-              <button onclick="copyInviteLink()" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-white font-bold text-xs transition-all active:scale-95">
+              <button onclick="copyInviteLink()" class="py-3 px-3 rounded-xl glass-pill hover:bg-white/[0.14] text-white font-bold text-xs transition-all active:scale-95">
                 🔗 Copy Link
               </button>
             </div>
 
-            <a id="deepLinkTrigger" href="ecoconnect://invite?ref=ECO-AVANTHI" class="block w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs transition-all">
+            <a id="deepLinkTrigger" href="ecoconnect://invite?ref=ECO-AVANTHI" class="block w-full py-3 rounded-xl bg-violet-600/90 hover:bg-violet-500 text-white font-bold text-xs transition-all">
               📲 Already Installed? Open App
             </a>
 
@@ -550,7 +610,7 @@
     <h2 class="text-3xl sm:text-5xl font-black tracking-tight apple-hero-gradient mb-4">
       Install EcoConnect Gold in 30 seconds.
     </h2>
-    <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mb-12">
+    <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-12">
       Built natively in Kotlin &amp; Jetpack Compose for maximum speed, crisp camera capture, and smooth 60fps playback.
     </p>
 
@@ -558,41 +618,78 @@
       <div class="bento-card rounded-3xl p-6 space-y-2.5">
         <div class="w-9 h-9 rounded-full bg-cyan-400 text-black font-black text-sm flex items-center justify-center">1</div>
         <h3 class="text-base font-bold text-white">Download Signed APK</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">Tap <span class="text-cyan-400 font-semibold">Download APK (v3.3.0)</span> to save the official Android package directly to your device.</p>
+        <p class="text-xs text-slate-300 leading-relaxed">Tap <span class="text-cyan-400 font-semibold">Download APK (v3.3.0)</span> to save the official Android package directly to your device.</p>
       </div>
       <div class="bento-card rounded-3xl p-6 space-y-2.5">
         <div class="w-9 h-9 rounded-full bg-violet-500 text-white font-black text-sm flex items-center justify-center">2</div>
         <h3 class="text-base font-bold text-white">Allow Browser Install</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">Open the downloaded file and toggle <span class="text-white font-semibold">"Allow from this source"</span> when prompted by Android.</p>
+        <p class="text-xs text-slate-300 leading-relaxed">Open the downloaded file and toggle <span class="text-white font-semibold">"Allow from this source"</span> when prompted by Android.</p>
       </div>
       <div class="bento-card rounded-3xl p-6 space-y-2.5">
         <div class="w-9 h-9 rounded-full bg-amber-400 text-black font-black text-sm flex items-center justify-center">3</div>
         <h3 class="text-base font-bold text-white">Paste Referral &amp; Start</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">Sign in with Gmail, agree to Terms, and paste <span id="guideRefCode" class="text-amber-400 font-bold">ECO-AVANTHI</span> for +15 PTS.</p>
+        <p class="text-xs text-slate-300 leading-relaxed">Sign in with Gmail, agree to Terms, and paste <span id="guideRefCode" class="text-amber-400 font-bold">ECO-AVANTHI</span> for +15 PTS.</p>
       </div>
     </div>
 
     <button onclick="openDownloadModal()" class="px-9 py-4 rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 text-black font-black text-sm tracking-tight shadow-2xl shadow-cyan-500/30 hover:scale-[1.03] active:scale-95 transition-all">
       ⚡ Get EcoConnect Gold v3.3.0 APK Now
     </button>
-    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-slate-300">
+    <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs text-slate-200">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
       <span>Live Global Installs: <strong id="sectionDownloadCount" class="text-cyan-400 font-extrabold">—</strong></span>
     </div>
   </section>
 
-  <!-- 6. MINIMAL FOOTER -->
-  <footer class="relative z-10 border-t border-white/[0.08] py-10 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+  <!-- 6. LIQUID GLASS FOOTER WITH TERMS & CONDITIONS BUTTON -->
+  <footer class="relative z-10 liquid-glass border-t border-white/15 py-10 px-4 sm:px-6 lg:px-8 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-semibold text-slate-300">⚡ EcoConnect Gold • Presented by <span class="text-cyan-400 font-bold">AVANTHI</span></div>
-      <div>Native Kotlin • Jetpack Compose • Firebase Firestore • Gemini 3.5 AI</div>
+      <div class="font-semibold text-slate-200">⚡ EcoConnect Gold • Presented by <span class="text-cyan-400 font-bold">AVANTHI</span></div>
+      <div class="text-center">Native Kotlin • Jetpack Compose • Firebase Firestore • Gemini 3.5 AI</div>
+      <button onclick="openTermsModal()" class="px-4 py-2 rounded-full glass-pill hover:bg-white/[0.14] text-slate-200 hover:text-white font-semibold text-xs transition-all">
+        Terms &amp; Conditions
+      </button>
     </div>
   </footer>
 
+  <!-- TERMS & CONDITIONS TRANSPARENT GLASS MODAL -->
+  <div id="termsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xl p-4">
+    <div class="bento-card border border-white/20 rounded-[30px] max-w-lg w-full p-6 sm:p-7 shadow-2xl relative space-y-4 max-h-[82vh] overflow-y-auto">
+      <button onclick="closeTermsModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold">✕</button>
+
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-lg">📜</div>
+        <div>
+          <h3 class="text-lg font-black text-white">Terms &amp; Conditions</h3>
+          <p class="text-xs text-cyan-400 font-semibold">EcoConnect Gold (AVANTHI) • v3.3.0</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+          <div class="font-bold text-white mb-1">1. Authentic Civic Submissions</div>
+          <p>All cleanup photos, videos, and incident reports uploaded to EcoConnect Gold must be genuine, real-world captures. AI-generated, manipulated, or duplicate media is automatically flagged and receives 0 PTS.</p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+          <div class="font-bold text-white mb-1">2. Direct Messages &amp; Media Sharing</div>
+          <p>Users are responsible for the photos, videos, and voice notes they send or save via Direct Messages and Municipal Dispatch. Do not share private or unauthorized content without consent.</p>
+        </div>
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+          <div class="font-bold text-white mb-1">3. Points, Referrals &amp; App Releases</div>
+          <p>Civic points and referral bonuses are awarded upon AI and system verification. Official APK updates are distributed through verified EcoConnect Gold release channels.</p>
+        </div>
+      </div>
+
+      <button onclick="closeTermsModal()" class="w-full py-3 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-black font-black text-xs transition-all">
+        I Understand &amp; Close
+      </button>
+    </div>
+  </div>
+
   <!-- DIRECT APK DOWNLOAD MODAL -->
-  <div id="apkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xl p-4">
-    <div class="bg-[#0B1120] border border-cyan-400/40 rounded-[30px] max-w-md w-full p-6 sm:p-7 shadow-2xl relative space-y-5">
-      <button onclick="closeDownloadModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold">✕</button>
+  <div id="apkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xl p-4">
+    <div class="bento-card border border-cyan-400/40 rounded-[30px] max-w-md w-full p-6 sm:p-7 shadow-2xl relative space-y-5">
+      <button onclick="closeDownloadModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full glass-pill hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold">✕</button>
 
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center text-2xl shadow-lg">⚡</div>
@@ -602,12 +699,12 @@
         </div>
       </div>
 
-      <div class="rounded-2xl bg-black/60 border border-white/10 p-4 space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-slate-400">Package Name</span><span class="font-mono text-white">eco.connect</span></div>
-        <div class="flex justify-between"><span class="text-slate-400">Real-Time Downloads</span><span id="modalDownloadCount" class="font-mono text-cyan-400 font-bold">—</span></div>
-        <div class="flex justify-between"><span class="text-slate-400">Min Android OS</span><span class="text-white font-semibold">Android 8.0 (API 26)+</span></div>
-        <div class="flex justify-between"><span class="text-slate-400">AI Verification</span><span class="text-emerald-400 font-bold">Gemini 3.5 Flash Active</span></div>
-        <div class="flex justify-between"><span class="text-slate-400">Active Referral Code</span><span id="modalRefCode" class="font-mono text-amber-400 font-bold">ECO-AVANTHI</span></div>
+      <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-4 space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-slate-300">Package Name</span><span class="font-mono text-white">eco.connect</span></div>
+        <div class="flex justify-between"><span class="text-slate-300">Real-Time Downloads</span><span id="modalDownloadCount" class="font-mono text-cyan-400 font-bold">—</span></div>
+        <div class="flex justify-between"><span class="text-slate-300">Min Android OS</span><span class="text-white font-semibold">Android 8.0 (API 26)+</span></div>
+        <div class="flex justify-between"><span class="text-slate-300">AI Verification</span><span class="text-emerald-400 font-bold">Gemini 3.5 Flash Active</span></div>
+        <div class="flex justify-between"><span class="text-slate-300">Active Referral Code</span><span id="modalRefCode" class="font-mono text-amber-400 font-bold">ECO-AVANTHI</span></div>
       </div>
 
       <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5 flex items-center justify-between gap-3">
@@ -1433,6 +1530,19 @@
     }
     apkModal.addEventListener("click", (e) => {
       if (e.target === apkModal) closeDownloadModal();
+    });
+
+    const termsModal = document.getElementById("termsModal");
+    function openTermsModal() {
+      termsModal.classList.remove("hidden");
+      termsModal.classList.add("flex");
+    }
+    function closeTermsModal() {
+      termsModal.classList.add("hidden");
+      termsModal.classList.remove("flex");
+    }
+    termsModal.addEventListener("click", (e) => {
+      if (e.target === termsModal) closeTermsModal();
     });
 
     function triggerApkDownload() {
